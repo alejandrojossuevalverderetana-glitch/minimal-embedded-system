@@ -1,0 +1,30 @@
+# read design 
+read_verilog sistema.v
+
+
+# elaborate design hierarchy
+hierarchy -check -top sistema
+
+# the high-level stuff
+proc; opt; fsm; opt; memory; opt
+
+# mapping to internal cell library
+techmap; opt
+
+# mapping flip-flops to cmos_cells.lib
+dfflibmap -liberty ./cmos_cells.lib
+
+# mapping logic to cmos_cells.lib
+abc -liberty ./cmos_cells.lib
+
+#Generate GraphViz output
+show -format dot -prefix sistema sistema
+
+# cleanup
+clean
+
+stat -top sistema
+
+# write synthesized design
+write_verilog cpu_synth.v
+
